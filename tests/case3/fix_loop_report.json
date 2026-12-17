@@ -1,0 +1,61 @@
+{
+ "case": "case3",
+ "flow": [
+  "audit(before) → plan_fixes → apply_swaps(source-level) → rebuild netlist → re-audit(after)"
+ ],
+ "before": {
+  "total_findings": 4,
+  "errors": 4,
+  "items": [
+   {
+    "rule": "RD-001",
+    "desc": "Q1 2N7002 电流超限 150mA>115mA"
+   },
+   {
+    "rule": "RD-002",
+    "desc": "C1 钽电容 4.2V/6.3V=67% 超50%准则"
+   },
+   {
+    "rule": "RD-003",
+    "desc": "R1 0603 153mW>100mW"
+   },
+   {
+    "rule": "PS-003",
+    "desc": "U1 STM32 VDD直连VBAT 4.2V>3.6V上限（计划外真阳性）"
+   }
+  ]
+ },
+ "actions_applied": [
+  {
+   "des": "Q1",
+   "from": "2N7002(C727149)",
+   "to": "AO3400A(C700953)",
+   "reason": "Id 5.2A>>150mA，同SOT-23封装"
+  },
+  {
+   "des": "C1",
+   "from": "TAJA476K006(C129570)",
+   "to": "TAJB476K010RNJ(C22036)",
+   "reason": "10V额定，4.2/10=42%合规"
+  },
+  {
+   "des": "R1",
+   "from": "RC0603FR-076R8L",
+   "to": "RC1206FR-076R8L(C163369)",
+   "reason": "1206封装250mW"
+  }
+ ],
+ "manual_advice_applied": [
+  {
+   "rule": "PS-003",
+   "action": "增加ME6211C33M5G-N(C82942) LDO：VBAT→3.3V→MCU VDD，MCU脱离4.2V域"
+  }
+ ],
+ "after": {
+  "total_findings": 0,
+  "errors": 0
+ },
+ "resolved": 4,
+ "new_issues": 0,
+ "verdict": "PASS"
+}

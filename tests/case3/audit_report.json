@@ -1,88 +1,17 @@
 {
- "report_id": "DSSENT-20261217-180113",
- "generated_at": "2026-12-17T18:01:13.285749+08:00",
- "project": "case3",
- "netlist_file": "tests/case3/netlist_full.json",
+ "report_id": "DSSENT-20261217-181917",
+ "generated_at": "2026-12-17T18:19:17.103571+08:00",
+ "project": "case3-器件降额（修复后复验）",
+ "netlist_file": "tests/case3\\netlist_fixed.json",
  "checker_versions": {
-  "voltage_domain": "0.1.0-rules",
-  "power_tree": "0.1.0-rules",
-  "derating": "0.1.0-rules"
+  "voltage_domain": "0.1.0",
+  "power_tree": "0.1.0",
+  "derating": "0.1.0"
  },
  "summary": {
-  "total_findings": 4,
-  "errors": 4,
+  "total_findings": 0,
+  "errors": 0,
   "warnings": 0
  },
- "findings": [
-  {
-   "rule_id": "PS-003",
-   "severity": "error",
-   "title": "供电电压超出推荐范围：U1(STM32F103C8T6) 接 4.2V 域，上限 3.6V",
-   "description": "STM32F103C8T6 供电 4.2V 超出推荐上限 3.6V，存在过压损坏风险。",
-   "components": [
-    "U1"
-   ],
-   "pins": [
-    "U1.1"
-   ],
-   "nets": [
-    "VBAT"
-   ],
-   "evidence": "STM32F103C8T6 规格书：工作电压范围 2.0-3.6V",
-   "suggestion": "更换稳压器或增加降压级。"
-  },
-  {
-   "rule_id": "RD-001",
-   "severity": "error",
-   "title": "MOS连续电流超限：Q1(2N7002) 承载150mA > ID(max)=115mA",
-   "description": "2N7002 的 D 极位于支路 LED_DRIVE，设计稳态电流 150mA 超过器件连续电流上限 115mA（@Ta=25°C，温度升高还会进一步降额）。长时间工作将导致结温超限、RDS(on)正反馈增大、热失控风险。",
-   "components": [
-    "Q1"
-   ],
-   "pins": [
-    "Q1.3"
-   ],
-   "nets": [
-    "LED_DRIVE"
-   ],
-   "evidence": "2N7002 Datasheet (Vishay): ID(max)=115mA @Ta=25°C；支路电流：构建记录：支路设计电流150mA",
-   "suggestion": "方案①：更换更大电流MOS（如AO3400A Id=5.2A）；方案②：多管并联分担电流；方案③：降低支路电流（重调限流电阻/LED规格）。"
-  },
-  {
-   "rule_id": "RD-002",
-   "severity": "error",
-   "title": "电容电压降额不足：C1(TAJA476K006) 工作电压4.2V / 额定6.3V = 67%",
-   "description": "CA45-A-6.3V-47uF 钽电容（KEMET TAJ-A系列兼容） 的直流工作偏压为 4.2V，占额定电压 6.3V 的 67%。钽电容失效模式为燃烧型短路，行业准则要求工作电压≤额定50%；当前降额水平超出钽电容50%降额准则，长期可靠性风险高。",
-   "components": [
-    "C1"
-   ],
-   "pins": [
-    "C1.1"
-   ],
-   "nets": [
-    "VBAT"
-   ],
-   "evidence": "钽电容应用准则（KEMET Tantalum Application Guidelines / Vishay AN）：商业应用工作电压应≤额定电压50%（失效模式为燃烧型短路）",
-   "suggestion": "更换更高额定电压的电容（工作电压/额定电压 ≤ 50%（钽）），如钽电容可升为10V/16V额定，或改用MLCC+DC-Bias容量核验。"
-  },
-  {
-   "rule_id": "RD-003",
-   "severity": "error",
-   "title": "电阻功耗超限：R1(RC0603FR-076R8L) 工作功耗153mW > 额定100mW",
-   "description": "RC0603FR-076R8L（6.8Ω）位于支路 LED_DRIVE，稳态电流 150mA，功耗 P = I²R = 0.150² × 6.8Ω = 153mW，超过0603封装额定功率100mW@70°C。电阻将过热导致阻值漂移、焊接点劣化甚至开路。",
-   "components": [
-    "R1"
-   ],
-   "pins": [
-    "R1.1",
-    "R1.2"
-   ],
-   "nets": [
-    "LED_DRIVE",
-    "LED_TOP"
-   ],
-   "evidence": "Yageo RC Series Datasheet: 0603额定功率100mW@70°C（70°C以上线性降额）；支路电流：构建记录：支路设计电流150mA",
-   "suggestion": "方案①：改用1206封装（250mW）或0805（125mW，需校验）；方案②：两颗电阻串联分担（各承担一半功耗）；方案③：重分配LED电流降低支路电流。"
-  }
- ]
+ "findings": []
 }
