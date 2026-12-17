@@ -38,10 +38,10 @@
 
 ### 阿里云（Qwen/通义千问）
 
-- **模型与版本**：待测
-- **接入方式**：云端API
-- **状态**：⬜ 未测
-- **记录**：-
+- **模型与版本**：qwen-turbo（待测，DashScope兼容模式）
+- **接入方式**：DashScope API（需sk-开头key，新客免费额度）
+- **状态**：🟨 框架就绪待key
+- **运行命令**：`python -m src.ds_sentinel.llm_extract --provider qwen --key <sk-...>`；跑完执行 `python -m src.ds_sentinel.cross_report` 自动生成三模型交叉验证报告
 
 ---
 
