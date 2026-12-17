@@ -1,7 +1,7 @@
 {
- "report_id": "DSSENT-20261217-181917",
- "generated_at": "2026-12-17T18:19:17.103571+08:00",
- "project": "case3-器件降额（修复后复验）",
+ "report_id": "DSSENT-20261217-193053",
+ "generated_at": "2026-12-17T19:30:53.801744+08:00",
+ "project": "case3（修复后复验）",
  "netlist_file": "tests/case3\\netlist_fixed.json",
  "checker_versions": {
   "voltage_domain": "0.1.0",
