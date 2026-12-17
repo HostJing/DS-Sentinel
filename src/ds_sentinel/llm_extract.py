@@ -156,7 +156,7 @@ def call_llm(provider: str, key: str, prompt: str) -> str:
         "qwen": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
     }
     models = {
-        "glm": "glm-4-flash",       # 智谱免费模型
+        "glm": "glm-5.3-flash",     # 智谱2026-12在售（glm-4-flash已下线）
         "deepseek": "deepseek-chat",
         "qwen": "qwen-turbo",
     }
@@ -165,11 +165,14 @@ def call_llm(provider: str, key: str, prompt: str) -> str:
     if provider not in endpoints:
         raise ValueError(f"未知provider: {provider}（支持: workbuddy/glm/deepseek/qwen）")
 
-    body = json.dumps({
+    payload = {
         "model": models[provider],
         "messages": [{"role": "user", "content": prompt}],
         "temperature": 0.1,
-    }).encode()
+    }
+    if provider == "glm":
+        payload["thinking"] = {"type": "disabled"}   # 关闭思考链，加速结构化抽取
+    body = json.dumps(payload).encode()
 
     # 国内API直连（open.bigmodel.cn无需代理），429时指数退避重试
     import time as _time
@@ -179,7 +182,7 @@ def call_llm(provider: str, key: str, prompt: str) -> str:
     })
     for attempt in range(4):
         try:
-            resp = urllib.request.urlopen(req, timeout=60)
+            resp = urllib.request.urlopen(req, timeout=180)
             data = json.loads(resp.read())
             return data["choices"][0]["message"]["content"]
         except urllib.error.HTTPError as e:

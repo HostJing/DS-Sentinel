@@ -1,10 +1,248 @@
 {
  "provider": "glm",
- "model": "glm-4-flash",
- "date": "2026-12-17",
- "status": "BLOCKED",
- "error": "HTTP 429（包装错误1309：GLM Coding Plan套餐到期，账号级限制，换模型无效）",
- "framework": "src/ds_sentinel/llm_extract.py（已就绪，dry-run已验证）",
- "rerun_command": "python -m src.ds_sentinel.llm_extract --provider glm --key <新KEY>",
- "note": "key到期问题非实验设计问题；框架支持glm/deepseek/qwen三家，任一key可用"
+ "results": [
+  {
+   "device": "STM32F103C8T6",
+   "match_count": 2,
+   "diff_count": 1,
+   "diffs": [
+    {
+     "field": "io_abs_max_rule",
+     "expected": "VDD+0.3V（非FT脚）；FT脚5V容忍",
+     "llm": "5V耐受引脚：VIN最大为VDD+0.5V且不超过5.5V；非5V耐受引脚：VIN最大为VDD+0.5V（最小-0.3V）",
+     "note": "描述不一致"
+    }
+   ],
+   "verdict": "PARTIAL",
+   "llm_raw": {
+    "device": "STM32F103C8T6",
+    "supply_voltage_min_V": 2.0,
+    "supply_voltage_max_V": 3.6,
+    "five_v_tolerant_pins_list": "大多数GPIO（PA-PB、PC13-15部分除外；PC13/PC14/PC15为标准IO，FT引脚如PA0-PA15、PB0-PB15、PC13-PD1中的FT标记者）",
+    "io_abs_max_rule": "5V耐受引脚：VIN最大为VDD+0.5V且不超过5.5V；非5V耐受引脚：VIN最大为VDD+0.5V（最小-0.3V）"
+   }
+  },
+  {
+   "device": "AT24C02M5/TR",
+   "match_count": 2,
+   "diff_count": 1,
+   "diffs": [
+    {
+     "field": "supply_voltage_min_V",
+     "expected": 1.8,
+     "llm": 2.7,
+     "note": "数值不一致"
+    }
+   ],
+   "verdict": "PARTIAL",
+   "llm_raw": {
+    "device": "AT24C02M5/TR",
+    "supply_voltage_min_V": 2.7,
+    "supply_voltage_max_V": 5.5,
+    "interface": "I2C"
+   }
+  },
+  {
+   "device": "CH340N",
+   "match_count": 2,
+   "diff_count": 1,
+   "diffs": [
+    {
+     "field": "supply_voltage_min_V",
+     "expected": 4.5,
+     "llm": 3.3,
+     "note": "数值不一致"
+    }
+   ],
+   "verdict": "PARTIAL",
+   "llm_raw": {
+    "device": "CH340N",
+    "supply_voltage_min_V": 3.3,
+    "supply_voltage_max_V": 5.3,
+    "txd_level_at_5V": 5
+   }
+  },
+  {
+   "device": "ESP-01S",
+   "match_count": 2,
+   "diff_count": 3,
+   "diffs": [
+    {
+     "field": "supply_voltage_min_V",
+     "expected": 2.7,
+     "llm": 3.0,
+     "note": "数值不一致"
+    },
+    {
+     "field": "peak_current_tx_mA",
+     "expected": 320,
+     "llm": 350,
+     "note": "数值不一致"
+    },
+    {
+     "field": "en_pin_requirement",
+     "expected": "需外部上拉至VCC",
+     "llm": "EN/CHIP_EN引脚需拉高使能，建议通过10kΩ上拉电阻接VCC，不可悬空",
+     "note": "描述不一致"
+    }
+   ],
+   "verdict": "DIVERGENT",
+   "llm_raw": {
+    "device": "ESP-01S",
+    "supply_voltage_nominal_V": 3.3,
+    "supply_voltage_min_V": 3.0,
+    "supply_voltage_max_V": 3.6,
+    "peak_current_tx_mA": 350,
+    "en_pin_requirement": "EN/CHIP_EN引脚需拉高使能，建议通过10kΩ上拉电阻接VCC，不可悬空"
+   }
+  },
+  {
+   "device": "XC6206P282MR",
+   "match_count": 1,
+   "diff_count": 3,
+   "diffs": [
+    {
+     "field": "iout_max_mA",
+     "expected": 250,
+     "llm": 200,
+     "note": "数值不一致"
+    },
+    {
+     "field": "dropout_V",
+     "expected": 0.16,
+     "llm": 0.25,
+     "note": "数值不一致"
+    },
+    {
+     "field": "input_voltage_min_V",
+     "expected": 2.5,
+     "llm": 1.7,
+     "note": "数值不一致"
+    }
+   ],
+   "verdict": "DIVERGENT",
+   "llm_raw": {
+    "device": "XC6206P282MR",
+    "output_voltage_V": 2.8,
+    "iout_max_mA": 200,
+    "dropout_V": 0.25,
+    "input_voltage_min_V": 1.7
+   }
+  },
+  {
+   "device": "ME6211C33M5G-N",
+   "match_count": 2,
+   "diff_count": 1,
+   "diffs": [
+    {
+     "field": "input_voltage_min_V",
+     "expected": 1.7,
+     "llm": null,
+     "note": "LLM未提供"
+    }
+   ],
+   "verdict": "PARTIAL",
+   "llm_raw": {
+    "device": "ME6211C33M5G-N",
+    "output_voltage_V": 3.3,
+    "iout_max_mA": 500,
+    "dropout_V": null,
+    "input_voltage_min_V": null
+   }
+  },
+  {
+   "device": "AMS1117-3.3",
+   "match_count": 3,
+   "diff_count": 1,
+   "diffs": [
+    {
+     "field": "input_voltage_min_V",
+     "expected": 4.75,
+     "llm": 4.5,
+     "note": "数值不一致"
+    }
+   ],
+   "verdict": "PARTIAL",
+   "llm_raw": {
+    "device": "AMS1117-3.3",
+    "output_voltage_V": 3.3,
+    "iout_max_mA": 1000,
+    "dropout_V": 1.1,
+    "input_voltage_min_V": 4.5
+   }
+  },
+  {
+   "device": "2N7002",
+   "match_count": 2,
+   "diff_count": 1,
+   "diffs": [
+    {
+     "field": "rds_on_ohm",
+     "expected": 7.5,
+     "llm": 1.2,
+     "note": "数值不一致"
+    }
+   ],
+   "verdict": "PARTIAL",
+   "llm_raw": {
+    "device": "2N7002",
+    "id_max_A_at_25C": 0.115,
+    "vds_max_V": 60,
+    "rds_on_ohm": 1.2
+   }
+  },
+  {
+   "device": "AO3400A",
+   "match_count": 2,
+   "diff_count": 1,
+   "diffs": [
+    {
+     "field": "id_max_A_at_25C",
+     "expected": 5.2,
+     "llm": 5.7,
+     "note": "数值不一致"
+    }
+   ],
+   "verdict": "PARTIAL",
+   "llm_raw": {
+    "device": "AO3400A",
+    "id_max_A_at_25C": 5.7,
+    "vds_max_V": 30,
+    "rds_on_ohm": 0.028
+   }
+  },
+  {
+   "device": "W25Q128JVSIQ",
+   "match_count": 3,
+   "diff_count": 0,
+   "diffs": [],
+   "verdict": "PASS",
+   "llm_raw": {
+    "device": "W25Q128JVSIQ",
+    "supply_voltage_min_V": 2.7,
+    "supply_voltage_max_V": 3.6,
+    "interface": "SPI"
+   }
+  },
+  {
+   "device": "TAJA476K006(钽电容)",
+   "match_count": 2,
+   "diff_count": 1,
+   "diffs": [
+    {
+     "field": "derating_guideline",
+     "expected": "工作电压≤额定50%",
+     "llm": "建议降压50%使用，实际工作电压不超过额定电压的50%（约3.15V），低阻抗电路建议进一步降至额定电压的1/3",
+     "note": "描述不一致"
+    }
+   ],
+   "verdict": "PARTIAL",
+   "llm_raw": {
+    "device": "TAJA476K006(钽电容)",
+    "rated_voltage_V": 6.3,
+    "capacitance_uF": 47,
+    "derating_guideline": "建议降压50%使用，实际工作电压不超过额定电压的50%（约3.15V），低阻抗电路建议进一步降至额定电压的1/3"
+   }
+  }
+ ]
 }

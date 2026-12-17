@@ -41,8 +41,8 @@ DS-Sentinel 读取嘉立创EDA工程的原理图网表与器件数据手册，�
 
 | 厂商 | 模型 | 状态 |
 |------|------|------|
-| DeepSeek | deepseek-v4-flash | ✅ 对照实验完成（11器件参数抽取，无幻觉硬伤） |
-| 智谱AI | glm-4-flash | 🟨 待有效key |
+| DeepSeek | deepseek-v4-flash | ✅ 对照实验完成（11器件，判定一致10/11） |
+| 智谱AI | glm-5.3-flash | ✅ 对照实验完成（发现1例器件变种混淆） |
 | 阿里云 | Qwen | ⬜ 计划中 |
 
 ## 文档导航
