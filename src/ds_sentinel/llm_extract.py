@@ -158,7 +158,7 @@ def call_llm(provider: str, key: str, prompt: str) -> str:
     models = {
         "glm": "glm-5.3-flash",     # 智谱2026-12在售（glm-4-flash已下线）
         "deepseek": "deepseek-chat",
-        "qwen": "qwen-turbo",
+        "qwen": "qwen-turbo",       # DashScope兼容模式；新客免费额度；备选qwen-plus
     }
     if provider == "workbuddy":
         return call_workbuddy_llm(prompt)
@@ -235,11 +235,18 @@ def main():
             results.append({"device": device_name, "status": "dry-run"})
             continue
         raw = call_llm(args.provider, args.key, prompt)
-        # 解析LLM返回的JSON（容错：剥```json包裹）
+        # 解析LLM返回的JSON（容错：剥```json包裹/剥前置说明文字）
         text = raw.strip()
         if text.startswith("```"):
             text = text.split("```")[1].lstrip("json").strip()
-        llm_result = json.loads(text)
+        try:
+            llm_result = json.loads(text)
+        except json.JSONDecodeError:
+            # 兜底：找第一个{到最后一个}的内容（qwen-turbo偶发带前后缀说明）
+            start, end = text.find("{"), text.rfind("}")
+            if start < 0 or end <= start:
+                raise
+            llm_result = json.loads(text[start:end+1])
         cmp = compare_with_groundtruth(device_name, llm_result)
         cmp["llm_raw"] = llm_result
         results.append(cmp)
