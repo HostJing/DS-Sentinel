@@ -91,7 +91,7 @@ DEVICE_RULES = {
 NET_DOMAINS = {
     "USB_5V": {"domain": "5V", "voltage": 5.0, "source": "USB VBUS"},
     "VCC_3V3": {"domain": "3.3V", "voltage": 3.3, "source": "AMS1117-3.3 VOUT"},
-    "VBAT": {"domain": "3.7V", "voltage": 3.7, "source": "锂电池"},
+    "VBAT": {"domain": "3.7V", "voltage": 4.2, "source": "锂电池（满电4.2V，审查按最恶劣工况）"},
     "VCC_2V8": {"domain": "2.8V", "voltage": 2.8, "source": "XC6206P282MR VOUT"},
     "GND": {"domain": "GND", "voltage": 0.0, "source": "系统地"},
 }

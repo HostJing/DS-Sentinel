@@ -25,6 +25,8 @@ class NetlistIR:
     components: dict = field(default_factory=dict)   # designator -> Component
     nets: dict = field(default_factory=dict)         # netName -> [(des, pinNum, pinName)]
     unconnected: list = field(default_factory=list)  # [(des, pinNum, pinName)]
+    net_voltages: dict = field(default_factory=dict) # 构建记录扩展：网络工况电压
+    branch_currents: dict = field(default_factory=dict)  # 构建记录扩展：支路工作电流
 
     def pin_name(self, des: str, pin_num: str) -> str:
         comp = self.components.get(des)
@@ -64,4 +66,7 @@ def parse_jlceda_netlist(json_text: str) -> NetlistIR:
             properties=props,
             pins=pins,
         )
+    # 构建记录扩展字段（EDA导出的网表无此字段，脚本构建模式才有）
+    ir.net_voltages = raw.get("netVoltages") or {}
+    ir.branch_currents = raw.get("branchCurrents") or {}
     return ir

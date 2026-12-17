@@ -173,8 +173,9 @@ def check_power_tree(ir: NetlistIR) -> list[Finding]:
             ),
         ))
 
-    # ---- PS-003：供电电压偏离推荐范围 ----
+    # ---- PS-003：供电电压偏离推荐范围（按器件+网络去重，避免多电源脚重复报告） ----
     # 网络电压 = 电源域电压（NET_DOMAINS定义）
+    reported = set()
     for net_name, meta in NET_DOMAINS.items():
         if net_name not in ir.nets:
             continue
@@ -182,6 +183,9 @@ def check_power_tree(ir: NetlistIR) -> list[Finding]:
         if net_v == 0:
             continue  # GND
         for des, num, pname in ir.nets[net_name]:
+            dedup_key = ("PS003", des, net_name)
+            if dedup_key in reported:
+                continue
             op = OPERATING_VOLTAGE.get(ir.pin_device(des))
             if not op:
                 continue
@@ -189,6 +193,7 @@ def check_power_tree(ir: NetlistIR) -> list[Finding]:
             # 裕量评估：低裕量告警（考虑瞬态跌落，如射频发射/flash写入）
             MARGIN_WARN_V = 0.5
             if net_v < vmin + MARGIN_WARN_V and net_v >= vmin:
+                reported.add(dedup_key)
                 findings.append(Finding(
                     rule_id="PS-003",
                     severity="warning",
@@ -210,6 +215,7 @@ def check_power_tree(ir: NetlistIR) -> list[Finding]:
                     ),
                 ))
             elif net_v < vmin - 0.01:
+                reported.add(dedup_key)
                 findings.append(Finding(
                     rule_id="PS-003",
                     severity="error",
@@ -230,6 +236,7 @@ def check_power_tree(ir: NetlistIR) -> list[Finding]:
                     ),
                 ))
             elif net_v > vmax + 0.01:
+                reported.add(dedup_key)
                 findings.append(Finding(
                     rule_id="PS-003",
                     severity="error",

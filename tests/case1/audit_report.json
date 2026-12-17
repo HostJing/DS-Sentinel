@@ -1,11 +1,12 @@
 {
- "report_id": "DSSENT-20261217-174359",
- "generated_at": "2026-12-17T17:43:59.185444+08:00",
- "project": "case1回归",
+ "report_id": "DSSENT-20261217-180112",
+ "generated_at": "2026-12-17T18:01:12.752619+08:00",
+ "project": "case1",
  "netlist_file": "tests/case1/netlist_full.json",
  "checker_versions": {
   "voltage_domain": "0.1.0-rules",
-  "power_tree": "0.1.0-rules"
+  "power_tree": "0.1.0-rules",
+  "derating": "0.1.0-rules"
  },
  "summary": {
   "total_findings": 3,
