@@ -1,7 +1,7 @@
 {
- "report_id": "DSSENT-20261217-163841",
- "generated_at": "2026-12-17T16:38:41.104475+08:00",
- "project": "case1-跨压直连",
+ "report_id": "DSSENT-20261217-171423",
+ "generated_at": "2026-12-17T17:14:23.649664+08:00",
+ "project": "case1-跨压直连(构建记录)",
  "netlist_file": "tests/case1/netlist_full.json",
  "checker_versions": {
   "voltage_domain": "0.1.0-rules"

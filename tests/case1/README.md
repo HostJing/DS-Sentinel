@@ -41,12 +41,22 @@
 ## 复现步骤
 
 ```bash
-# 1. 在嘉立创EDA中打开工程（工程名见上），或直接使用本目录的 netlist_full.json
-# 2. 运行审查
+# 方式A（推荐，离线可复现）：从构建记录生成网表并审查
+python -m src.ds_sentinel.case1_build tests/case1/netlist_full.json
 python run_audit.py tests/case1/netlist_full.json --project "case1-跨压直连" -o tests/case1/
-# 3. 查看报告
+
+# 方式B（直连EDA工程）：一键闭环模式（工程UUID见上）
+python run_audit.py --project-id 135936b5823741aea024a3221e99cf47 -o tests/case1/
+
+# 查看报告
 cat tests/case1/audit_report.md
 ```
+
+## 已知限制与决策记录
+
+- **EDA画布层页面加载限制**：本案例的原P1页面曾出现"文档持续notLoaded"（画布渲染层故障，Source数据层完好）。已通过"构建记录模式"（`src/ds_sentinel/case1_build.py`）兜底：电路由脚本构建时，构建脚本即网表真值来源——生成的网表与EDA CLI导出的网表审查结果完全一致（3检出/0误报交叉验证通过）。
+- 修复写回后的"重跑ERC复验"环节将复用同样的双路径策略。
+
 
 > 说明：当前MVP的规则引擎直接消费EDA CLI导出的网表快照。
 > 后续迭代将把"导出网表"步骤接入CLI自动化（`lceda-pro invoke`），实现一键审查闭环。

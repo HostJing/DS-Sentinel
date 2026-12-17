@@ -2,10 +2,14 @@
 """
 DS-Sentinel 审查入口
 ====================
-用法：
+用法（两种模式）：
+
+  # 模式1：一键闭环（直接连EDA工程，自动导出网表→审查→报告）
+  python run_audit.py --project-id <工程UUID> [-o output_dir]
+
+  # 模式2：快照模式（用已导出的网表文件）
   python run_audit.py <netlist.json> [-o output_dir]
 
-输入：tests/case1/netlist.json（由EDA CLI导出的JLCEDA网表摘要）
 输出：audit_report.json + audit_report.md
 """
 
@@ -23,31 +27,46 @@ from ds_sentinel.report import build_report, to_markdown
 
 def main():
     ap = argparse.ArgumentParser(description="DS-Sentinel 跨手册电气审查")
-    ap.add_argument("netlist", help="网表文件路径（JSON）")
+    ap.add_argument("netlist", nargs="?", help="网表文件路径（快照模式）")
+    ap.add_argument("--project-id", help="嘉立创EDA工程UUID（一键闭环模式）")
     ap.add_argument("-o", "--output", default=".", help="输出目录")
     ap.add_argument("--project", default="", help="工程名（用于报告标注）")
+    ap.add_argument("--save-netlist", help="一键模式时保存网表快照到此路径")
     args = ap.parse_args()
 
-    with open(args.netlist, encoding="utf-8") as f:
-        raw = json.load(f)
-
-    # netlist.json 可能是摘要格式 {nets, empty} 或完整JLCEDA格式
-    if "components" in raw:
-        json_text = json.dumps(raw)
+    # 一键闭环模式
+    if args.project_id:
+        from ds_sentinel.eda_export import export_netlist
+        print(f"[1/2] 连接嘉立创EDA，导出工程 {args.project_id} 的网表 ...")
+        result = export_netlist(args.project_id)
+        json_text = result["text"]
+        print(f"      网表导出成功（{len(json_text)} chars）")
+        if args.save_netlist:
+            os.makedirs(os.path.dirname(args.save_netlist) or ".", exist_ok=True)
+            with open(args.save_netlist, "w", encoding="utf-8") as f:
+                f.write(json_text)
+            print(f"      快照已保存: {args.save_netlist}")
+    elif args.netlist:
+        with open(args.netlist, encoding="utf-8") as f:
+            json_text = f.read()
     else:
-        json_text = json.dumps(raw)
+        ap.error("需要提供 netlist 文件路径或 --project-id")
 
+    print("[2/2] 运行审查引擎 ...")
     ir = parse_jlceda_netlist(json_text)
     if not ir.components:
-        # 摘要格式没有器件信息 → 需要完整网表
-        print("错误：网表缺少器件信息（components）。请用EDA CLI导出完整JLCEDA网表。", file=sys.stderr)
+        print("错误：网表缺少器件信息（components）。", file=sys.stderr)
         sys.exit(2)
 
     findings = check_voltage_domain(ir)
 
+    project_label = args.project or (
+        f"EDA工程 {args.project_id[:8]}" if args.project_id else os.path.basename(args.netlist or "")
+    )
+
     report = build_report(findings, meta={
-        "project": args.project or os.path.basename(args.netlist),
-        "netlist_file": args.netlist,
+        "project": project_label,
+        "netlist_file": args.netlist or f"eda://{args.project_id}",
         "checker_versions": {"voltage_domain": "0.1.0-rules"},
     })
 
