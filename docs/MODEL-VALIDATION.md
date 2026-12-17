@@ -12,12 +12,22 @@
 
 ## 实测记录
 
+### DeepSeek-V4（经WorkBuddy云服务免密钥调用）
+
+- **模型与版本**：deepseek-v4-flash（2026-12-17）
+- **接入方式**：WorkBuddy云服务LLM API（匿名模式，SDK流式，node桥接 tools/llm_bridge）
+- **实验类型**：手册参数抽取对照（11器件 vs 人工规则库逐字段比对）
+- **状态**：✅ 完成
+- **结果**：2 PASS / 7 PARTIAL / 2 DIVERGENT；无幻觉硬伤，全部数值差异源于数据手册版本/厂商分歧（ESP-01S芯片2.7V vs 模组3.0V等），验证了规则库标注手册来源的必要性
+- **详细报告**：[extract_report_20261217.md](model-validation/extract_report_20261217.md)
+- **运行命令**：`python -m src.ds_sentinel.llm_extract --provider workbuddy`
+
 ### 智谱AI（GLM）
 
-- **模型与版本**：待测
-- **接入方式**：云端API
-- **状态**：⬜ 未测
-- **记录**：-
+- **模型与版本**：glm-4-flash（待测）
+- **接入方式**：云端API（需有效key）
+- **状态**：🟨 受阻——用户key绑定套餐到期（错误1309），框架已就绪待重跑
+- **记录**：见 docs/model-validation/extract_glm_20261217.json
 
 ### DeepSeek（深度求索）
 

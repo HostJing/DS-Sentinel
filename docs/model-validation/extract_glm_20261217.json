@@ -1,0 +1,10 @@
+{
+ "provider": "glm",
+ "model": "glm-4-flash",
+ "date": "2026-12-17",
+ "status": "BLOCKED",
+ "error": "HTTP 429（包装错误1309：GLM Coding Plan套餐到期，账号级限制，换模型无效）",
+ "framework": "src/ds_sentinel/llm_extract.py（已就绪，dry-run已验证）",
+ "rerun_command": "python -m src.ds_sentinel.llm_extract --provider glm --key <新KEY>",
+ "note": "key到期问题非实验设计问题；框架支持glm/deepseek/qwen三家，任一key可用"
+}
