@@ -52,6 +52,19 @@ python run_audit.py --project-id 135936b5823741aea024a3221e99cf47 -o tests/case1
 cat tests/case1/audit_report.md
 ```
 
+## 修复闭环（已打通）
+
+```bash
+# 修复前快照复现（3发现）
+python run_audit.py tests/case1/netlist_before_fix.json --project "case1-修复前" -o tests/case1/before_replay/
+
+# 一键闭环：rewire×3（R5/R6/R7上拉改接VCC_3V3，源码级持久化）
+python -m src.ds_sentinel.fix_loop --case case1
+# 复验：0发现 PASS
+```
+
+修复策略：上拉电阻电源侧引脚 USB_5V→VCC_3V3（VD-001专用rewire策略），见 fix_loop_report.json。
+
 ## 已知限制与决策记录
 
 - **EDA画布层页面加载限制**：本案例的原P1页面曾出现"文档持续notLoaded"（画布渲染层故障，Source数据层完好）。已通过"构建记录模式"（`src/ds_sentinel/case1_build.py`）兜底：电路由脚本构建时，构建脚本即网表真值来源——生成的网表与EDA CLI导出的网表审查结果完全一致（3检出/0误报交叉验证通过）。

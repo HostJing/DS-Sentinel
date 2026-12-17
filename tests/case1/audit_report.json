@@ -1,7 +1,7 @@
 {
- "report_id": "DSSENT-20261217-193053",
- "generated_at": "2026-12-17T19:30:53.411478+08:00",
- "project": "case1-跨压直连",
+ "report_id": "DSSENT-20261218-065329",
+ "generated_at": "2026-12-18T06:53:29.362352+08:00",
+ "project": "case1最终",
  "netlist_file": "tests/case1/netlist_full.json",
  "checker_versions": {
   "voltage_domain": "0.1.0-rules",
@@ -9,69 +9,9 @@
   "derating": "0.1.0-rules"
  },
  "summary": {
-  "total_findings": 3,
-  "errors": 3,
+  "total_findings": 0,
+  "errors": 0,
   "warnings": 0
  },
- "findings": [
-  {
-   "rule_id": "VD-001",
-   "severity": "error",
-   "title": "上拉电阻跨电压域：GPIO_SIG2_5V 经 R7 上拉到 USB_5V(5V)，但网络上存在3.3V域引脚",
-   "description": "网络 GPIO_SIG2_5V 上连接着3.3V域引脚 U2.2(PC13-TAMPER-RTC)；同网络经上拉电阻 R7 的另一端接到 USB_5V（5V域）。上拉到5V会使该网络电平达5V，超出3.3V器件IO上限（VCC+0.3V）。",
-   "components": [
-    "R7",
-    "U2"
-   ],
-   "pins": [
-    "U2.2"
-   ],
-   "nets": [
-    "GPIO_SIG2_5V",
-    "USB_5V"
-   ],
-   "evidence": "ST STM32F103xx Datasheet DS5319 Rev 17, Table 5 / Table 'Absolute maximum ratings'",
-   "suggestion": "将上拉电阻 R7 改接 VCC_3V3（3.3V域）；若必须开漏5V场景，改用电平转换或FT引脚。"
-  },
-  {
-   "rule_id": "VD-001",
-   "severity": "error",
-   "title": "上拉电阻跨电压域：GPIO_SIG_5V 经 R6 上拉到 USB_5V(5V)，但网络上存在3.3V域引脚",
-   "description": "网络 GPIO_SIG_5V 上连接着3.3V域引脚 U2.18(PB0)；同网络经上拉电阻 R6 的另一端接到 USB_5V（5V域）。上拉到5V会使该网络电平达5V，超出3.3V器件IO上限（VCC+0.3V）。",
-   "components": [
-    "R6",
-    "U2"
-   ],
-   "pins": [
-    "U2.18"
-   ],
-   "nets": [
-    "GPIO_SIG_5V",
-    "USB_5V"
-   ],
-   "evidence": "ST STM32F103xx Datasheet DS5319 Rev 17, Table 5 / Table 'Absolute maximum ratings'",
-   "suggestion": "将上拉电阻 R6 改接 VCC_3V3（3.3V域）；若必须开漏5V场景，改用电平转换或FT引脚。"
-  },
-  {
-   "rule_id": "VD-001",
-   "severity": "error",
-   "title": "上拉电阻跨电压域：I2C_SCL 经 R5 上拉到 USB_5V(5V)，但网络上存在3.3V域引脚",
-   "description": "网络 I2C_SCL 上连接着3.3V域引脚 U2.42(PB6), U3.1(SCL)；同网络经上拉电阻 R5 的另一端接到 USB_5V（5V域）。上拉到5V会使该网络电平达5V，超出3.3V器件IO上限（VCC+0.3V）。",
-   "components": [
-    "R5",
-    "U2",
-    "U3"
-   ],
-   "pins": [
-    "U2.42",
-    "U3.1"
-   ],
-   "nets": [
-    "I2C_SCL",
-    "USB_5V"
-   ],
-   "evidence": "ST STM32F103xx Datasheet DS5319 Rev 17, Table 5 / Table 'Absolute maximum ratings'",
-   "suggestion": "将上拉电阻 R5 改接 VCC_3V3（3.3V域）；若必须开漏5V场景，改用电平转换或FT引脚。"
-  }
- ]
+ "findings": []
 }

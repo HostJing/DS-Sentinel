@@ -43,6 +43,19 @@ python run_audit.py tests/case2/netlist_full.json --project "case2-电源树时�
 cat tests/case2/audit_report.md
 ```
 
+## 修复闭环（已打通）
+
+```bash
+# 修复前快照复现（3发现）
+python run_audit.py tests/case2/netlist_before_fix.json --project "case2-修复前" -o tests/case2/before_replay/
+
+# 一键闭环：swap(U5→ME6211C33M5G-N) + net_renames(VCC_2V8→VCC_3V3) + add_pullup(R100)
+python -m src.ds_sentinel.fix_loop --case case2
+# 复验：0发现 PASS
+```
+
+三类自动修复齐活：器件替换（联动网络改名）、加上拉电阻。见 fix_loop_report.json。
+
 ## PS-003的设计说明
 
 初版PS-003只判"超范围"（低于下限/高于上限）。实际调参发现：ESP8266 VCC范围2.7-3.6V，2.8V在范围内——若只判超范围会漏掉真实产品里最常见的"裕量不足"故障（发射瞬态跌落300-400mV后跌破下限）。因此PS-003扩展为两级：**裕量<0.5V报warning，超范围报error**。

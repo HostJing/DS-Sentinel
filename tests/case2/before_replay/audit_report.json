@@ -1,0 +1,70 @@
+{
+ "report_id": "DSSENT-20261218-065351",
+ "generated_at": "2026-12-18T06:53:51.515308+08:00",
+ "project": "case2-修复前快照",
+ "netlist_file": "tests/case2/netlist_before_fix.json",
+ "checker_versions": {
+  "voltage_domain": "0.1.0-rules",
+  "power_tree": "0.1.0-rules",
+  "derating": "0.1.0-rules"
+ },
+ "summary": {
+  "total_findings": 3,
+  "errors": 2,
+  "warnings": 1
+ },
+ "findings": [
+  {
+   "rule_id": "PS-001",
+   "severity": "error",
+   "title": "电源树电流预算超限：U5(XC6206P282MR) 最大输出250mA，下游负载峰值合计320mA",
+   "description": "稳压器 U5（XC6206P282MR，IOUT max=250mA）的输出网络 VCC_2V8 上挂接：U6(ESP-01S:峰值320mA)。负载峰值电流合计 320mA 超过稳压器能力 250mA。发射/峰值工况下稳压器将过流限幅或电压跌落，负载工作异常。",
+   "components": [
+    "U5",
+    "U6"
+   ],
+   "pins": [
+    "U6.VCC"
+   ],
+   "nets": [
+    "VCC_2V8"
+   ],
+   "evidence": "XC6206P282MR Datasheet: IOUT(max)=250mA；ESP-01S: 802.11b TX突发峰值电流约320mA（ESP-01S规格书）",
+   "suggestion": "方案①：更换更大电流稳压器（如ME6211-2.8输出450mA）；方案②：改用DC-DC降压（负载>300mA时效率更优）；方案③：在负载端加大容量储能电容平滑峰值电流（需评估发射占空比）。"
+  },
+  {
+   "rule_id": "PS-002",
+   "severity": "error",
+   "title": "使能/控制引脚悬空：U6.6(EN) 的网络 EN_WIFI 无其他连接",
+   "description": "ESP-01S 的控制引脚 U6.6(EN) 所在网络 EN_WIFI 只有这一个引脚，无上拉/下拉电阻或驱动源。上电时该引脚电平不确定，器件使能状态随机，违反可靠上电时序要求。",
+   "components": [
+    "U6"
+   ],
+   "pins": [
+    "U6.6"
+   ],
+   "nets": [
+    "EN_WIFI"
+   ],
+   "evidence": "ESP-01S 规格书：EN（芯片使能）需外部上拉至VCC，悬空时模块使能状态不确定",
+   "suggestion": "按手册要求为 EN 引脚配置明确电平：需要默认使能则经10K上拉至该器件VCC；需要MCU控制则上拉+MCU GPIO推挽；同时可并联100nF到地做上电时序整形。"
+  },
+  {
+   "rule_id": "PS-003",
+   "severity": "warning",
+   "title": "供电裕量不足：U6(ESP-01S) 接 2.8V 域，推荐 3.3V（下限 2.7V，裕量仅 0.1V）",
+   "description": "ESP-01S 的供电网络 VCC_2V8 电压为 2.8V，距推荐工作电压下限 2.7V 仅 0.1V 裕量。大电流瞬态工况（射频发射/flash写入）引起的电源纹波与跌落可能使瞬时电压跌破下限，导致复位、通信失败或数据损坏。建议按标称电压 3.3V 供电。",
+   "components": [
+    "U6"
+   ],
+   "pins": [
+    "U6.8"
+   ],
+   "nets": [
+    "VCC_2V8"
+   ],
+   "evidence": "ESP-01S 规格书：推荐工作电压 3.3V（范围 2.7-3.6V）；瞬态压降按 ≥300mV 评估",
+   "suggestion": "将该器件移到 3.3V 域，或把上游稳压器输出调高至 3.3V；若维持现状，需在器件电源引脚就近增加储能电容并实测发射工况下的最小电压。"
+  }
+ ]
+}

@@ -1,12 +1,12 @@
 {
- "report_id": "DSSENT-20261217-193053",
- "generated_at": "2026-12-17T19:30:53.801744+08:00",
- "project": "case3（修复后复验）",
- "netlist_file": "tests/case3\\netlist_fixed.json",
+ "report_id": "DSSENT-20261218-065345",
+ "generated_at": "2026-12-18T06:53:45.089177+08:00",
+ "project": "case3-修复后复验",
+ "netlist_file": "tests/case3/netlist_full.json",
  "checker_versions": {
-  "voltage_domain": "0.1.0",
-  "power_tree": "0.1.0",
-  "derating": "0.1.0"
+  "voltage_domain": "0.1.0-rules",
+  "power_tree": "0.1.0-rules",
+  "derating": "0.1.0-rules"
  },
  "summary": {
   "total_findings": 0,
