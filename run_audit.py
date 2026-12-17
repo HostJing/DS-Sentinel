@@ -22,6 +22,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "src"))
 
 from ds_sentinel.netlist import parse_jlceda_netlist
 from ds_sentinel.checks.voltage_domain import check_voltage_domain
+from ds_sentinel.checks.power_tree import check_power_tree
 from ds_sentinel.report import build_report, to_markdown
 
 
@@ -58,7 +59,7 @@ def main():
         print("错误：网表缺少器件信息（components）。", file=sys.stderr)
         sys.exit(2)
 
-    findings = check_voltage_domain(ir)
+    findings = check_voltage_domain(ir) + check_power_tree(ir)
 
     project_label = args.project or (
         f"EDA工程 {args.project_id[:8]}" if args.project_id else os.path.basename(args.netlist or "")
@@ -67,7 +68,7 @@ def main():
     report = build_report(findings, meta={
         "project": project_label,
         "netlist_file": args.netlist or f"eda://{args.project_id}",
-        "checker_versions": {"voltage_domain": "0.1.0-rules"},
+        "checker_versions": {"voltage_domain": "0.1.0-rules", "power_tree": "0.1.0-rules"},
     })
 
     os.makedirs(args.output, exist_ok=True)
