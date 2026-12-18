@@ -158,7 +158,7 @@ def call_llm(provider: str, key: str, prompt: str) -> str:
     models = {
         "glm": "glm-5.3-flash",     # 智谱2026-12在售（glm-4-flash已下线）
         "deepseek": "deepseek-chat",
-        "qwen": "qwen-turbo",       # DashScope兼容模式；新客免费额度；备选qwen-plus
+        "qwen": "qwen-plus",        # DashScope兼容模式（实测qwen-turbo对新账号限流，qwen-plus可用）
     }
     if provider == "workbuddy":
         return call_workbuddy_llm(prompt)

@@ -38,10 +38,13 @@
 
 ### 阿里云（Qwen/通义千问）
 
-- **模型与版本**：qwen-turbo（待测，DashScope兼容模式）
-- **接入方式**：DashScope API（需sk-开头key，新客免费额度）
-- **状态**：🟨 框架就绪待key
-- **运行命令**：`python -m src.ds_sentinel.llm_extract --provider qwen --key <sk-...>`；跑完执行 `python -m src.ds_sentinel.cross_report` 自动生成三模型交叉验证报告
+- **模型与版本**：qwen-plus（2026-12-17，DashScope兼容模式；qwen-turbo对新账号限流）
+- **接入方式**：DashScope API
+- **实验类型**：同GLM/DeepSeek——11器件参数抽取对照，**三模型交叉验证**
+- **状态**：✅ 完成
+- **结果**：1 PASS / 7 PARTIAL / 3 DIVERGENT；三模型判定一致性7/11；三模型共同分歧11字段（ESP-01S三项+XC6206两项等为热点）；Qwen独有分歧4字段（CH340N txd电平/ME6211 IOUT等）
+- **详细报告**：[extract_report_qwen_20261217.md](model-validation/extract_report_qwen_20261217.md)
+- **运行命令**：`python -m src.ds_sentinel.llm_extract --provider qwen --key <sk-...>` + `python -m src.ds_sentinel.cross_report`
 
 ---
 
