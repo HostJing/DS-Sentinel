@@ -1,7 +1,7 @@
 {
- "report_id": "DSSENT-20261218-065329",
- "generated_at": "2026-12-18T06:53:29.523924+08:00",
- "project": "case2最终",
+ "report_id": "DSSENT-20261218-094519",
+ "generated_at": "2026-12-18T09:45:19.981632+08:00",
+ "project": "case2",
  "netlist_file": "tests/case2/netlist_full.json",
  "checker_versions": {
   "voltage_domain": "0.1.0-rules",

@@ -1,6 +1,6 @@
 {
- "report_id": "DSSENT-20261217-193112",
- "generated_at": "2026-12-17T19:31:12.104709+08:00",
+ "report_id": "DSSENT-20261218-094519",
+ "generated_at": "2026-12-18T09:45:19.561894+08:00",
  "project": "case3-修复后",
  "netlist_file": "tests/case3/netlist_fixed.json",
  "checker_versions": {

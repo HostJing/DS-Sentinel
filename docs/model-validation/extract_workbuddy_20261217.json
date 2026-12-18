@@ -9,8 +9,8 @@
     {
      "field": "io_abs_max_rule",
      "expected": "VDD+0.3V（非FT脚）；FT脚5V容忍",
-     "llm": null,
-     "note": "LLM未提供"
+     "llm": "VDD+0.3 V for FT pins (abs max up to 5.5 V); VDD+0.3 V for non-FT pins (max 3.6 V)",
+     "note": "描述不一致"
     }
    ],
    "verdict": "PARTIAL",
@@ -18,8 +18,35 @@
     "device": "STM32F103C8T6",
     "supply_voltage_min_V": 2.0,
     "supply_voltage_max_V": 3.6,
-    "five_v_tolerant_pins_list": null,
-    "io_abs_max_rule": null
+    "five_v_tolerant_pins_list": [
+     "PA8",
+     "PA9",
+     "PA10",
+     "PA11",
+     "PA12",
+     "PA13",
+     "PA14",
+     "PA15",
+     "PB2",
+     "PB3",
+     "PB4",
+     "PB6",
+     "PB7",
+     "PB8",
+     "PB9",
+     "PB10",
+     "PB11",
+     "PB12",
+     "PB13",
+     "PB14",
+     "PB15",
+     "PC13",
+     "PC14",
+     "PC15",
+     "PD0",
+     "PD1"
+    ],
+    "io_abs_max_rule": "VDD+0.3 V for FT pins (abs max up to 5.5 V); VDD+0.3 V for non-FT pins (max 3.6 V)"
    }
   },
   {
@@ -44,21 +71,27 @@
   },
   {
    "device": "CH340N",
-   "match_count": 2,
-   "diff_count": 1,
+   "match_count": 1,
+   "diff_count": 2,
    "diffs": [
     {
      "field": "supply_voltage_min_V",
      "expected": 4.5,
-     "llm": 4.0,
+     "llm": 3.3,
+     "note": "数值不一致"
+    },
+    {
+     "field": "supply_voltage_max_V",
+     "expected": 5.5,
+     "llm": 5.0,
      "note": "数值不一致"
     }
    ],
-   "verdict": "PARTIAL",
+   "verdict": "DIVERGENT",
    "llm_raw": {
     "device": "CH340N",
-    "supply_voltage_min_V": 4.0,
-    "supply_voltage_max_V": 5.5,
+    "supply_voltage_min_V": 3.3,
+    "supply_voltage_max_V": 5.0,
     "txd_level_at_5V": "5V"
    }
   },
@@ -82,7 +115,7 @@
     {
      "field": "en_pin_requirement",
      "expected": "需外部上拉至VCC",
-     "llm": "CH_PD (EN) must be pulled high to 3.3V (typically via 10k resistor) for the module to be enabled",
+     "llm": "EN (CH_PD) must be pulled high to 3.3V (e.g., via 10k resistor) for normal operation; do not leave floating",
      "note": "描述不一致"
     }
    ],
@@ -93,7 +126,7 @@
     "supply_voltage_min_V": 3.0,
     "supply_voltage_max_V": 3.6,
     "peak_current_tx_mA": 300,
-    "en_pin_requirement": "CH_PD (EN) must be pulled high to 3.3V (typically via 10k resistor) for the module to be enabled"
+    "en_pin_requirement": "EN (CH_PD) must be pulled high to 3.3V (e.g., via 10k resistor) for normal operation; do not leave floating"
    }
   },
   {
@@ -104,7 +137,7 @@
     {
      "field": "iout_max_mA",
      "expected": 250,
-     "llm": 200,
+     "llm": 300,
      "note": "数值不一致"
     },
     {
@@ -124,7 +157,7 @@
    "llm_raw": {
     "device": "XC6206P282MR",
     "output_voltage_V": 2.8,
-    "iout_max_mA": 200,
+    "iout_max_mA": 300,
     "dropout_V": 0.25,
     "input_voltage_min_V": null
    }
@@ -137,8 +170,8 @@
     {
      "field": "input_voltage_min_V",
      "expected": 1.7,
-     "llm": null,
-     "note": "LLM未提供"
+     "llm": 2.0,
+     "note": "数值不一致"
     }
    ],
    "verdict": "PARTIAL",
@@ -147,18 +180,24 @@
     "output_voltage_V": 3.3,
     "iout_max_mA": 500,
     "dropout_V": 0.1,
-    "input_voltage_min_V": null
+    "input_voltage_min_V": 2.0
    }
   },
   {
    "device": "AMS1117-3.3",
-   "match_count": 3,
-   "diff_count": 1,
+   "match_count": 2,
+   "diff_count": 2,
    "diffs": [
     {
-     "field": "input_voltage_min_V",
-     "expected": 4.75,
-     "llm": 4.4,
+     "field": "iout_max_mA",
+     "expected": 1000,
+     "llm": 800,
+     "note": "数值不一致"
+    },
+    {
+     "field": "dropout_V",
+     "expected": 1.1,
+     "llm": 1.3,
      "note": "数值不一致"
     }
    ],
@@ -166,20 +205,27 @@
    "llm_raw": {
     "device": "AMS1117-3.3",
     "output_voltage_V": 3.3,
-    "iout_max_mA": 1000,
-    "dropout_V": 1.1,
-    "input_voltage_min_V": 4.4
+    "iout_max_mA": 800,
+    "dropout_V": 1.3,
+    "input_voltage_min_V": 4.6
    }
   },
   {
    "device": "2N7002",
-   "match_count": 3,
-   "diff_count": 0,
-   "diffs": [],
-   "verdict": "PASS",
+   "match_count": 2,
+   "diff_count": 1,
+   "diffs": [
+    {
+     "field": "id_max_A_at_25C",
+     "expected": 0.115,
+     "llm": 0.2,
+     "note": "数值不一致"
+    }
+   ],
+   "verdict": "PARTIAL",
    "llm_raw": {
     "device": "2N7002",
-    "id_max_A_at_25C": 0.115,
+    "id_max_A_at_25C": 0.2,
     "vds_max_V": 60,
     "rds_on_ohm": 7.5
    }
@@ -201,7 +247,7 @@
     "device": "AO3400A",
     "id_max_A_at_25C": 5.7,
     "vds_max_V": 30,
-    "rds_on_ohm": 0.0265
+    "rds_on_ohm": 0.028
    }
   },
   {
@@ -214,7 +260,7 @@
     "device": "W25Q128JVSIQ",
     "supply_voltage_min_V": 2.7,
     "supply_voltage_max_V": 3.6,
-    "interface": "SPI"
+    "interface": "SPI/QSPI"
    }
   },
   {
@@ -225,7 +271,7 @@
     {
      "field": "derating_guideline",
      "expected": "工作电压≤额定50%",
-     "llm": "推荐工作电压不超过额定电压的50%（约3.15V）；高温或高可靠性应用可进一步降额至33%以下，并限制浪涌电流及避免反偏压",
+     "llm": "Kemet/AVX recommend derating tantalum capacitors to ≤50% of rated voltage for voltage rails (≤33% for high-reliability)",
      "note": "描述不一致"
     }
    ],
@@ -234,7 +280,7 @@
     "device": "TAJA476K006(钽电容)",
     "rated_voltage_V": 6.3,
     "capacitance_uF": 47,
-    "derating_guideline": "推荐工作电压不超过额定电压的50%（约3.15V）；高温或高可靠性应用可进一步降额至33%以下，并限制浪涌电流及避免反偏压"
+    "derating_guideline": "Kemet/AVX recommend derating tantalum capacitors to ≤50% of rated voltage for voltage rails (≤33% for high-reliability)"
    }
   }
  ]
